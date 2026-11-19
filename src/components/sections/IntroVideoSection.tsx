@@ -1,6 +1,7 @@
 import React from 'react';
 import { Play } from 'lucide-react';
 import crivorraDigitalsVideo from '../../../Crivorra Digitals.mp4';
+import introThumbnail from '../../../thumbnail.webp';
 
 export const IntroVideoSection: React.FC = () => {
   const videoRef = React.useRef<HTMLVideoElement | null>(null);
@@ -50,6 +51,7 @@ export const IntroVideoSection: React.FC = () => {
           ref={videoRef}
           className="block aspect-video w-full bg-black object-contain"
           src={crivorraDigitalsVideo}
+          poster={introThumbnail}
           controls={isPlaying}
           preload="metadata"
           playsInline
