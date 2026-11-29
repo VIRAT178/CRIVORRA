@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import { Navbar } from './components/layout/Navbar';
 import { HeroSection } from './components/sections/HeroSection';
@@ -11,31 +12,21 @@ import { Footer } from './components/layout/Footer';
 import { ProjectPlannerModal } from './components/modals/ProjectPlannerModal';
 import { CrivorraLoader } from './components/CrivorraLoader';
 import { AboutCrivorraPage } from './components/pages/AboutCrivorraPage';
+import { SeoHead } from './components/common/SeoHead';
+
+const HOME_SEO = {
+  title: 'CRIVORRA | Digital Growth Agency, AI & Web Development',
+  description:
+    'CRIVORRA builds integrated digital growth systems combining digital marketing, SEO, GEO/AEO, performance ads, AI automation, and web development.',
+  canonicalUrl: 'https://crivorra.com/',
+  ogType: 'website',
+};
 
 export default function App() {
   const [isProjectPlannerOpen, setIsProjectPlannerOpen] = useState(false);
   const [loaderKey, setLoaderKey] = useState(1);
   const [isLoaderActive, setIsLoaderActive] = useState(true);
-  const [currentPage, setCurrentPage] = useState<'home' | 'about-crivorra'>(() => {
-    if (typeof window !== 'undefined' && window.location.hash.includes('about-crivorra')) {
-      return 'about-crivorra';
-    }
-    return 'home';
-  });
-
-  // Synchronize browser URL hash with currentPage
-  useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash.includes('about-crivorra')) {
-        setCurrentPage('about-crivorra');
-        window.scrollTo(0, 0);
-      } else {
-        setCurrentPage('home');
-      }
-    };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  const location = useLocation();
 
   const lenisRef = React.useRef<Lenis | null>(null);
 
@@ -70,6 +61,35 @@ export default function App() {
     };
   }, []);
 
+  // Synchronize scroll position on route or section hash changes
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash;
+      const scrollToTarget = () => {
+        const elem = document.querySelector(targetId) as HTMLElement | null;
+        if (!elem) return false;
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(elem);
+        } else {
+          elem.scrollIntoView({ behavior: 'smooth' });
+        }
+        return true;
+      };
+
+      if (!scrollToTarget()) {
+        const timer = window.setTimeout(scrollToTarget, 80);
+        return () => window.clearTimeout(timer);
+      }
+      return;
+    }
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
+
   // Pause Lenis smooth scroll when Project Planner Modal is open so modal content scrolls normally
   useEffect(() => {
     if (!lenisRef.current) return;
@@ -85,17 +105,29 @@ export default function App() {
     setLoaderKey((prev) => prev + 1);
   };
 
-  const handleNavigateToAbout = () => {
-    setCurrentPage('about-crivorra');
-    window.location.hash = '#/about-crivorra';
-    window.scrollTo(0, 0);
-  };
+  const homePage = (
+    <>
+      <SeoHead {...HOME_SEO} />
 
-  const handleNavigateToHome = () => {
-    setCurrentPage('home');
-    window.location.hash = '';
-    window.scrollTo(0, 0);
-  };
+      {/* Crivorra Digitals introduction in a desktop-style video frame */}
+      <IntroVideoSection />
+
+      {/* Full-Screen Premium Hero with 3D CRIVORRA C Growth Engine */}
+      <HeroSection onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
+
+      {/* 3D DIGITAL GROWTH ECOSYSTEM: Central CRIVORRA Hub & 8 Orbiting Services */}
+      <DigitalGrowthEcosystem onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
+
+      {/* FREQUENTLY NOT ASKED QUESTIONS (Visual & Interactive Video Vault) */}
+      <FrequentlyNotAskedQuestions />
+
+      {/* OUR APPROACH: 3D Central Brand Logo Connected to 6 Steps with Automatic 3-Second Light-Up */}
+      <OurApproachSection onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
+
+      {/* Final CTA with Rotating 3D C Symbol */}
+      <FinalCTASection onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
+    </>
+  );
 
   return (
     <div className="min-h-screen bg-[#FCFCFD] text-[#0A0F1D] flex flex-col selection:bg-[#0066FF] selection:text-white relative">
@@ -108,48 +140,28 @@ export default function App() {
       )}
 
       {/* Premium Transparent-to-Glass Navigation */}
-      <Navbar
-        onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)}
-        currentPage={currentPage}
-        onNavigateToAbout={handleNavigateToAbout}
-        onNavigateToHome={handleNavigateToHome}
-      />
+      <Navbar onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
 
-      {/* Main Content: About Crivorra Page or Homepage Ecosystem */}
+      {/* Main Content: Route-based Pages */}
       <main className="flex-1">
-        {currentPage === 'about-crivorra' ? (
-          <AboutCrivorraPage
-            onBackToHome={handleNavigateToHome}
-            onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)}
+        <Routes>
+          <Route path="/" element={homePage} />
+          <Route
+            path="/about/"
+            element={
+              <AboutCrivorraPage
+                onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)}
+              />
+            }
           />
-        ) : (
-          <>
-            {/* Crivorra Digitals introduction in a desktop-style video frame */}
-            <IntroVideoSection />
-
-            {/* Full-Screen Premium Hero with 3D CRIVORRA C Growth Engine */}
-            <HeroSection onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
-
-            {/* 3D DIGITAL GROWTH ECOSYSTEM: Central CRIVORRA Hub & 8 Orbiting Services */}
-            <DigitalGrowthEcosystem onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
-
-            {/* FREQUENTLY NOT ASKED QUESTIONS (Visual & Interactive Video Vault) */}
-            <FrequentlyNotAskedQuestions />
-
-            {/* OUR APPROACH: 3D Central Brand Logo Connected to 6 Steps with Automatic 3-Second Light-Up */}
-            <OurApproachSection onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
-
-            {/* Final CTA with Rotating 3D C Symbol */}
-            <FinalCTASection onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)} />
-          </>
-        )}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       {/* Light Footer with Dark Navy Typography & Divisions */}
       <Footer
         onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)}
         onReplayIntro={handleReplayIntro}
-        onNavigateToAbout={handleNavigateToAbout}
       />
 
       {/* Interactive Project Initiation & Scope Planner Drawer */}

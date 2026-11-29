@@ -4,7 +4,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/((?!api(?:/|$)|.*\\.(?:xml|txt|webmanifest|png|jpg|jpeg|svg|webp|mp4|ico|js|css|json|map|html)$).*)",

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import { X, CheckCircle2, ArrowRight, Sparkles, Calendar, Loader2, AlertCircle } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
@@ -200,14 +201,14 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
                 >
                   Done
                 </button>
-                <a
-                  href="#contact"
+                <Link
+                  to="/#contact"
                   onClick={handleReset}
                   className="w-full sm:w-auto px-6 py-3 rounded-full border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Calendar className="w-4 h-4 text-[#0066FF]" />
                   Schedule Discovery Call
-                </a>
+                </Link>
               </div>
             </div>
           ) : (

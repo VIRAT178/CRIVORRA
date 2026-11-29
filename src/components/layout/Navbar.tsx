@@ -1,24 +1,20 @@
 import React, { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight, Sparkles, ChevronDown, Linkedin, Instagram } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 
 interface NavbarProps {
   onOpenProjectPlanner: () => void;
   activeSection?: string;
-  onNavigateToAbout?: () => void;
-  onNavigateToHome?: () => void;
-  currentPage?: 'home' | 'about-crivorra';
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenProjectPlanner,
   activeSection = 'home',
-  onNavigateToAbout,
-  onNavigateToHome,
-  currentPage = 'home',
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,27 +25,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'Services', href: '#services' },
-    { label: 'Questions', href: '#fnaq' },
-    { label: 'Approach', href: '#approach' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', to: '/#home', hash: '#home' },
+    { label: 'Services', to: '/#services', hash: '#services' },
+    { label: 'Questions', to: '/#fnaq', hash: '#fnaq' },
+    { label: 'Approach', to: '/#approach', hash: '#approach' },
+    { label: 'About', to: '/about/' },
+    { label: 'Contact', to: '/#contact', hash: '#contact' },
   ];
 
-  const handleLinkClick = (href: string) => {
-    if (href === '#about') {
-      if (onNavigateToAbout) {
-        onNavigateToAbout();
-      }
-      return;
-    }
-    if (currentPage !== 'home' && onNavigateToHome) {
-      onNavigateToHome();
-      setTimeout(() => {
-        const elem = document.querySelector(href);
-        if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
+  const handleLinkClick = (hash?: string) => {
+    if (hash && location.pathname === '/' && location.hash === hash) {
+      const elem = document.querySelector(hash);
+      if (elem) elem.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -65,12 +52,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
           {/* Left: Brand Logo on all viewports (Mobile, Tablet, Desktop, Large Screens) */}
           <div className="flex items-center lg:flex-1 justify-start">
-            <a
-              href="#home"
-              onClick={(e) => {
-                if (onNavigateToHome) {
-                  e.preventDefault();
-                  onNavigateToHome();
+            <Link
+              to="/"
+              onClick={() => {
+                if (location.pathname === '/') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
                 setIsMobileMenuOpen(false);
               }}
@@ -82,48 +68,50 @@ export const Navbar: React.FC<NavbarProps> = ({
                 imgClassName="h-16 sm:h-18 md:h-20 lg:h-22 xl:h-24 w-auto max-w-[190px] sm:max-w-[220px] md:max-w-[260px] lg:max-w-[320px] xl:max-w-[360px]"
                 showTagline={false}
               />
-            </a>
+            </Link>
           </div>
 
           {/* Center: Desktop Navigation Links */}
           <div className="hidden lg:flex items-center justify-center">
             <nav className="flex items-center gap-1 xl:gap-2 px-3.5 py-2 rounded-full border border-slate-200 bg-white shadow-xs">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
-                  onClick={() => handleLinkClick(link.href)}
+                  to={link.to}
+                  onClick={() => handleLinkClick(link.hash)}
                   className="px-4 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-[#0066FF] hover:bg-slate-100/90 transition-all duration-200 whitespace-nowrap"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>
 
           {/* Right: "About Crivorra" button for large screens only + Mobile Menu Toggle */}
           <div className="flex items-center lg:flex-1 justify-end gap-3">
-            {/* Desktop-only button redirecting to About Crivorra page */}
-            <button
+            {/* Desktop-only link redirecting to About Crivorra page */}
+            <NavLink
               id="nav-about-crivorra-btn"
-              onClick={() => {
-                if (onNavigateToAbout) {
-                  onNavigateToAbout();
-                }
-              }}
-              className={`hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 cursor-pointer group whitespace-nowrap shadow-xs ${
-                currentPage === 'about-crivorra'
-                  ? 'bg-gradient-to-r from-[#0066FF] to-[#7928CA] text-white shadow-blue-500/20 shadow-md'
-                  : 'bg-white hover:bg-slate-50 text-[#0A0F1D] border border-slate-200 hover:border-[#0066FF]/50 hover:text-[#0066FF] hover:shadow-sm'
-              }`}
+              to="/about/"
+              className={({ isActive }) =>
+                `hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 cursor-pointer group whitespace-nowrap shadow-xs ${
+                  isActive
+                    ? 'bg-gradient-to-r from-[#0066FF] to-[#7928CA] text-white shadow-blue-500/20 shadow-md'
+                    : 'bg-white hover:bg-slate-50 text-[#0A0F1D] border border-slate-200 hover:border-[#0066FF]/50 hover:text-[#0066FF] hover:shadow-sm'
+                }`
+              }
             >
-              <span>About Crivorra</span>
-              <ArrowUpRight
-                className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                  currentPage === 'about-crivorra' ? 'text-white' : 'text-slate-400 group-hover:text-[#0066FF]'
-                }`}
-              />
-            </button>
+              {({ isActive }) => (
+                <>
+                  <span>About Crivorra</span>
+                  <ArrowUpRight
+                    className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                      isActive ? 'text-white' : 'text-slate-400 group-hover:text-[#0066FF]'
+                    }`}
+                  />
+                </>
+              )}
+            </NavLink>
 
             {/* Mobile Menu Toggle */}
             <div className="flex items-center gap-2 lg:hidden">
@@ -151,18 +139,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Navigation links */}
             <nav className="flex flex-col space-y-1">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.to}
                   onClick={() => {
                     setIsMobileMenuOpen(false);
-                    handleLinkClick(link.href);
+                    handleLinkClick(link.hash);
                   }}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-[#0066FF] hover:bg-slate-50 transition-colors flex items-center justify-between"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight className="w-4 h-4 text-slate-400" />
-                </a>
+                </Link>
               ))}
             </nav>
 

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   Sparkles,
@@ -10,14 +11,21 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
+import { SeoHead } from '../common/SeoHead';
+
+const ABOUT_SEO = {
+  title: 'About CRIVORRA | Digital Growth Partner & AI Strategy',
+  description:
+    'Learn how CRIVORRA integrates brand strategy, SEO, AI-first GEO search, social media, and Meta/Google ad attribution into one scalable digital growth engine.',
+  canonicalUrl: 'https://crivorra.com/about/',
+  ogType: 'website',
+};
 
 interface AboutCrivorraPageProps {
-  onBackToHome: () => void;
   onOpenProjectPlanner: () => void;
 }
 
 export const AboutCrivorraPage: React.FC<AboutCrivorraPageProps> = ({
-  onBackToHome,
   onOpenProjectPlanner,
 }) => {
   useEffect(() => {
@@ -33,16 +41,17 @@ export const AboutCrivorraPage: React.FC<AboutCrivorraPageProps> = ({
 
   return (
     <div className="min-h-screen bg-[#FCFCFD] text-[#0A0F1D] pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+      <SeoHead {...ABOUT_SEO} />
       <div className="max-w-6xl mx-auto space-y-16 sm:space-y-24">
         {/* TOP BAR / BACK NAVIGATION */}
         <div className="flex items-center justify-between border-b border-slate-200/80 pb-6">
-          <button
-            onClick={onBackToHome}
+          <Link
+            to="/"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-[#0066FF] hover:border-blue-200 hover:bg-blue-50/50 transition-all font-semibold text-sm cursor-pointer shadow-xs"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
-          </button>
+          </Link>
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[#0066FF] font-mono-code text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -156,13 +165,13 @@ export const AboutCrivorraPage: React.FC<AboutCrivorraPageProps> = ({
                 <span>Start a Project</span>
               </button>
 
-              <button
-                onClick={onBackToHome}
+              <Link
+                to="/"
                 className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Explore Main Website</span>
-              </button>
+              </Link>
             </div>
           </div>
         </div>

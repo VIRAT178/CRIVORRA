@@ -1,18 +1,27 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Linkedin, Instagram, Facebook, Youtube } from 'lucide-react';
 
 export const Footer: React.FC<{
   onOpenProjectPlanner: () => void;
   onReplayIntro?: () => void;
-  onNavigateToAbout?: () => void;
-}> = ({ onOpenProjectPlanner, onReplayIntro, onNavigateToAbout }) => {
+}> = ({ onOpenProjectPlanner, onReplayIntro }) => {
+  const location = useLocation();
+
   const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'Services', href: '#services' },
-    { label: 'Questions', href: '#fnaq' },
-    { label: 'Approach', href: '#approach' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', to: '/#home', hash: '#home' },
+    { label: 'Services', to: '/#services', hash: '#services' },
+    { label: 'Questions', to: '/#fnaq', hash: '#fnaq' },
+    { label: 'Approach', to: '/#approach', hash: '#approach' },
+    { label: 'Contact', to: '/#contact', hash: '#contact' },
   ];
+
+  const handleSectionClick = (hash: string) => {
+    if (location.pathname === '/' && location.hash === hash) {
+      const elem = document.querySelector(hash);
+      if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const socialLinks = [
     { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/crivorra-digital-899230436/' },
@@ -73,22 +82,21 @@ export const Footer: React.FC<{
         {/* 4. Quick Nav Links */}
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 mb-8 text-xs sm:text-sm font-semibold text-slate-600">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
-              href={link.href}
+              to={link.to}
+              onClick={() => handleSectionClick(link.hash)}
               className="hover:text-[#0066FF] transition-colors"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          {onNavigateToAbout && (
-            <button
-              onClick={onNavigateToAbout}
-              className="hover:text-[#0066FF] text-[#0066FF] font-bold transition-colors cursor-pointer"
-            >
-              About Crivorra
-            </button>
-          )}
+          <Link
+            to="/about/"
+            className="hover:text-[#0066FF] text-[#0066FF] font-bold transition-colors cursor-pointer"
+          >
+            About Crivorra
+          </Link>
           <button
             onClick={onOpenProjectPlanner}
             className="hover:text-[#0066FF] text-[#0066FF] font-bold transition-colors cursor-pointer"
