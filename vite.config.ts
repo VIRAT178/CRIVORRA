@@ -1,11 +1,89 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+import type {SeoHeadProps} from './src/components/common/SeoHead';
+import {ABOUT_SEO} from './src/seo/routes';
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function applySeoToHtml(html: string, seo: SeoHeadProps): string {
+  const escapedTitle = escapeHtmlAttr(seo.title);
+  const escapedDesc = escapeHtmlAttr(seo.description);
+  const escapedUrl = escapeHtmlAttr(seo.canonicalUrl);
+  const escapedOgTitle = escapeHtmlAttr(seo.ogTitle ?? seo.title);
+  const escapedOgDesc = escapeHtmlAttr(seo.ogDescription ?? seo.description);
+  const escapedOgUrl = escapeHtmlAttr(seo.ogUrl ?? seo.canonicalUrl);
+  const escapedTwitterTitle = escapeHtmlAttr(seo.twitterTitle ?? seo.title);
+  const escapedTwitterDesc = escapeHtmlAttr(
+    seo.twitterDescription ?? seo.description,
+  );
+
+  return html
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapedTitle}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+      () => `<meta name="description" content="${escapedDesc}" />`,
+    )
+    .replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+      () => `<link rel="canonical" href="${escapedUrl}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+      () => `<meta property="og:title" content="${escapedOgTitle}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
+      () => `<meta property="og:description" content="${escapedOgDesc}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
+      () => `<meta property="og:url" content="${escapedOgUrl}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+      () => `<meta name="twitter:title" content="${escapedTwitterTitle}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+      () =>
+        `<meta name="twitter:description" content="${escapedTwitterDesc}" />`,
+    );
+}
+
+/** Emits route-specific static HTML files so crawlers (WhatsApp, social, search) receive accurate meta tags without JS. */
+function staticRouteHtmlPlugin(): Plugin {
+  return {
+    name: 'static-route-html',
+    apply: 'build',
+    closeBundle() {
+      const distDir = path.resolve(__dirname, 'dist');
+      const indexHtmlPath = path.join(distDir, 'index.html');
+      if (!fs.existsSync(indexHtmlPath)) return;
+
+      const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+      const aboutDir = path.join(distDir, 'about');
+      fs.mkdirSync(aboutDir, {recursive: true});
+      fs.writeFileSync(
+        path.join(aboutDir, 'index.html'),
+        applySeoToHtml(baseHtml, ABOUT_SEO),
+        'utf-8',
+      );
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), staticRouteHtmlPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

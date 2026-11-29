@@ -13,14 +13,7 @@ import { ProjectPlannerModal } from './components/modals/ProjectPlannerModal';
 import { CrivorraLoader } from './components/CrivorraLoader';
 import { AboutCrivorraPage } from './components/pages/AboutCrivorraPage';
 import { SeoHead } from './components/common/SeoHead';
-
-const HOME_SEO = {
-  title: 'CRIVORRA | Digital Growth Agency, AI & Web Development',
-  description:
-    'CRIVORRA builds integrated digital growth systems combining digital marketing, SEO, GEO/AEO, performance ads, AI automation, and web development.',
-  canonicalUrl: 'https://crivorra.com/',
-  ogType: 'website',
-};
+import { HOME_SEO } from './seo/routes';
 
 export default function App() {
   const [isProjectPlannerOpen, setIsProjectPlannerOpen] = useState(false);

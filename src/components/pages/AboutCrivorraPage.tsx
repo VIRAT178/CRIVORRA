@@ -12,14 +12,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { SeoHead } from '../common/SeoHead';
-
-const ABOUT_SEO = {
-  title: 'About CRIVORRA | Digital Growth Partner & AI Strategy',
-  description:
-    'Learn how CRIVORRA integrates brand strategy, SEO, AI-first GEO search, social media, and Meta/Google ad attribution into one scalable digital growth engine.',
-  canonicalUrl: 'https://crivorra.com/about/',
-  ogType: 'website',
-};
+import { ABOUT_SEO } from '../../seo/routes';
 
 interface AboutCrivorraPageProps {
   onOpenProjectPlanner: () => void;

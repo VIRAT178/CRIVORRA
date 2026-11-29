@@ -3,10 +3,17 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!api(?:/|$)|.*\\.(?:xml|txt|webmanifest|png|jpg|jpeg|svg|webp|mp4|ico|js|css|json|map|html)$).*)",
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/((?!api(?:/|$)|about/?$|.*\\.(?:xml|txt|webmanifest|png|jpg|jpeg|svg|webp|mp4|ico|js|css|json|map|html)$).*)",
       "destination": "/index.html"
     }
   ],
