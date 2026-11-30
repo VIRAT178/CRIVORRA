@@ -17,9 +17,11 @@ import q2Video from '../../../Q2.mp4';
 import q3Video from '../../../Q3.mp4';
 import q4Video from '../../../Q4.mp4';
 import q5Video from '../../../Q5.mp4';
-import digitalmarketingVideo from '../../../Crivorra Digitals.mp4';
 import metaAdRunVideo from '../../../META AD RUN.mp4';
 import googleAdsRunVideo from '../../../GOOGLE ADS RUN.mp4';
+
+const CRIVORRA_INTRO_YOUTUBE_EMBED =
+  'https://www.youtube.com/embed/3PtnLRpKocc?autoplay=1&mute=0&playsinline=1&rel=0';
 
 interface DigitalGrowthEcosystemProps {
   onOpenProjectPlanner?: () => void;
@@ -151,7 +153,7 @@ export const ECOSYSTEM_SERVICES: EcosystemServiceItem[] = [
     borderHover: 'hover:border-[#F59E0B]/80',
     bgGlow: 'from-[#F59E0B]/15 to-[#FF5E1E]/5',
     icon: BarChart3,
-    videoUrl: digitalmarketingVideo,
+    videoUrl: CRIVORRA_INTRO_YOUTUBE_EMBED,
   },
 ];
 
@@ -577,21 +579,32 @@ export const DigitalGrowthEcosystem: React.FC<DigitalGrowthEcosystemProps> = ({
               </button>
             </div>
             <div className="aspect-video w-full bg-black">
-              <video
-                key={videoService.id}
-                src={videoService.videoUrl}
-                controls
-                autoPlay
-                playsInline
-                className="h-full w-full bg-black object-contain"
-                onPlay={(event) => {
-                  window.dispatchEvent(
-                    new CustomEvent('crivorra:video-play', {
-                      detail: event.currentTarget,
-                    }),
-                  );
-                }}
-              />
+              {videoService.videoUrl.includes('youtube.com/embed/') ? (
+                <iframe
+                  key={videoService.id}
+                  src={videoService.videoUrl}
+                  title={videoService.title}
+                  className="h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ) : (
+                <video
+                  key={videoService.id}
+                  src={videoService.videoUrl}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="h-full w-full bg-black object-contain"
+                  onPlay={(event) => {
+                    window.dispatchEvent(
+                      new CustomEvent('crivorra:video-play', {
+                        detail: event.currentTarget,
+                      }),
+                    );
+                  }}
+                />
+              )}
             </div>
           </div>
         </div>
