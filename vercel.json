@@ -13,7 +13,15 @@
       "destination": "/about/index.html"
     },
     {
-      "source": "/((?!api(?:/|$)|about/?$|.*\\.(?:xml|txt|webmanifest|png|jpg|jpeg|svg|webp|mp4|ico|js|css|json|map|html)$).*)",
+      "source": "/services/seo",
+      "destination": "/services/seo/index.html"
+    },
+    {
+      "source": "/services/seo/",
+      "destination": "/services/seo/index.html"
+    },
+    {
+      "source": "/((?!api(?:/|$)|about/?$|services/seo/?$|.*\\.(?:xml|txt|webmanifest|png|jpg|jpeg|svg|webp|mp4|ico|js|css|json|map|html)$).*)",
       "destination": "/index.html"
     }
   ],

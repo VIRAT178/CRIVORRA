@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 import type {SeoHeadProps} from './src/components/common/SeoHead';
-import {ABOUT_SEO} from './src/seo/routes';
+import {ABOUT_SEO, SEO_SERVICES_SEO} from './src/seo/routes';
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -70,13 +70,20 @@ function staticRouteHtmlPlugin(): Plugin {
       if (!fs.existsSync(indexHtmlPath)) return;
 
       const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
-      const aboutDir = path.join(distDir, 'about');
-      fs.mkdirSync(aboutDir, {recursive: true});
-      fs.writeFileSync(
-        path.join(aboutDir, 'index.html'),
-        applySeoToHtml(baseHtml, ABOUT_SEO),
-        'utf-8',
-      );
+      const staticRoutes: Array<{dir: string; seo: SeoHeadProps}> = [
+        {dir: 'about', seo: ABOUT_SEO},
+        {dir: path.join('services', 'seo'), seo: SEO_SERVICES_SEO},
+      ];
+
+      for (const route of staticRoutes) {
+        const targetDir = path.join(distDir, route.dir);
+        fs.mkdirSync(targetDir, {recursive: true});
+        fs.writeFileSync(
+          path.join(targetDir, 'index.html'),
+          applySeoToHtml(baseHtml, route.seo),
+          'utf-8',
+        );
+      }
     },
   };
 }

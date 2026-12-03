@@ -15,3 +15,18 @@ export const ABOUT_SEO: SeoHeadProps = {
   canonicalUrl: 'https://crivorra.com/about/',
   ogType: 'website',
 };
+
+export const SEO_SERVICES_SEO: SeoHeadProps = {
+  title: 'SEO Services | Technical, Local & Growth SEO Agency – CRIVORRA',
+  description:
+    "Grow your organic visibility with CRIVORRA's SEO services, including technical SEO, on-page optimization, local SEO and strategic link building.",
+  canonicalUrl: 'https://crivorra.com/services/seo/',
+  ogType: 'website',
+  ogTitle: 'SEO Services | Technical, Local & Growth SEO Agency – CRIVORRA',
+  ogDescription:
+    "Grow your organic visibility with CRIVORRA's SEO services, including technical SEO, on-page optimization, local SEO and strategic link building.",
+  ogUrl: 'https://crivorra.com/services/seo/',
+  twitterTitle: 'SEO Services | Technical, Local & Growth SEO Agency – CRIVORRA',
+  twitterDescription:
+    "Grow your organic visibility with CRIVORRA's SEO services, including technical SEO, on-page optimization, local SEO and strategic link building.",
+};
