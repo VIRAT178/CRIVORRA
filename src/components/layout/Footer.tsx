@@ -10,14 +10,14 @@ export const Footer: React.FC<{
 
   const navLinks = [
     { label: 'Home', to: '/#home', hash: '#home' },
-    { label: 'Services', to: '/services/' },
+    { label: 'Services', to: '/#services', hash: '#services' },
     { label: 'Questions', to: '/#fnaq', hash: '#fnaq' },
     { label: 'Approach', to: '/#approach', hash: '#approach' },
     { label: 'Contact', to: '/#contact', hash: '#contact' },
   ];
 
-  const handleSectionClick = (hash?: string) => {
-    if (hash && location.pathname === '/' && location.hash === hash) {
+  const handleSectionClick = (hash: string) => {
+    if (location.pathname === '/' && location.hash === hash) {
       const elem = document.querySelector(hash);
       if (elem) elem.scrollIntoView({ behavior: 'smooth' });
     }

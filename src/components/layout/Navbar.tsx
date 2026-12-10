@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { label: 'Home', to: '/#home', hash: '#home' },
-    { label: 'Services', to: '/services/' },
+    { label: 'Services', to: '/#services', hash: '#services' },
     { label: 'Questions', to: '/#fnaq', hash: '#fnaq' },
     { label: 'Approach', to: '/#approach', hash: '#approach' },
     { label: 'About', to: '/about/' },
@@ -74,26 +74,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Center: Desktop Navigation Links */}
           <div className="hidden lg:flex items-center justify-center">
             <nav className="flex items-center gap-1 xl:gap-2 px-3.5 py-2 rounded-full border border-slate-200 bg-white shadow-xs">
-              {navLinks.map((link) => {
-                const isActiveRoute =
-                  !link.hash &&
-                  (location.pathname === link.to ||
-                    `${location.pathname}/` === link.to);
-                return (
-                  <Link
-                    key={link.label}
-                    to={link.to}
-                    onClick={() => handleLinkClick(link.hash)}
-                    className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-                      isActiveRoute
-                        ? 'text-[#0066FF] bg-blue-50/90'
-                        : 'text-slate-600 hover:text-[#0066FF] hover:bg-slate-100/90'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  onClick={() => handleLinkClick(link.hash)}
+                  className="px-4 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-[#0066FF] hover:bg-slate-100/90 transition-all duration-200 whitespace-nowrap"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
           </div>
 
