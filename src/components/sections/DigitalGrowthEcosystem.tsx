@@ -8,10 +8,10 @@ import {
   TrendingUp,
   Cpu,
   BarChart3,
-  X,
 } from 'lucide-react';
 import { BrandLogo } from '../common/BrandLogo';
 import { EcosystemCanvas, ServicePosition3D } from '../3d/EcosystemCanvas';
+import { ServiceVideoModal } from '../modals/ServiceVideoModal';
 import q1Video from '../../../Q1.mp4';
 import q2Video from '../../../Q2.mp4';
 import q3Video from '../../../Q3.mp4';
@@ -238,24 +238,6 @@ export const DigitalGrowthEcosystem: React.FC<DigitalGrowthEcosystemProps> = ({
     if (hoveredServiceIndex !== null) return ECOSYSTEM_SERVICES[hoveredServiceIndex];
     return null;
   }, [activeServiceIndex, hoveredServiceIndex]);
-
-  useEffect(() => {
-    if (!videoService) return;
-
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.dispatchEvent(new CustomEvent('crivorra:video-play', { detail: null }));
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setVideoService(null);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [videoService]);
 
   return (
     <section
@@ -544,71 +526,10 @@ export const DigitalGrowthEcosystem: React.FC<DigitalGrowthEcosystemProps> = ({
         )}
       </div>
 
-      {videoService?.videoUrl && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0F1D]/85 p-3 backdrop-blur-md sm:p-6"
-          onClick={() => setVideoService(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="service-video-title"
-            data-lenis-prevent="true"
-            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl sm:rounded-3xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3 sm:px-5">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-7 w-8 shrink-0 items-center justify-center rounded-md bg-[#0066FF] font-mono-code text-xs font-bold text-white">
-                  {videoService.number}
-                </span>
-                <h3
-                  id="service-video-title"
-                  className="truncate font-display text-sm font-bold text-white sm:text-base"
-                >
-                  {videoService.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setVideoService(null)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-slate-300 transition-colors hover:bg-red-500/20 hover:text-white"
-                aria-label="Close video"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="aspect-video w-full bg-black">
-              {videoService.videoUrl.includes('youtube.com/embed/') ? (
-                <iframe
-                  key={videoService.id}
-                  src={videoService.videoUrl}
-                  title={videoService.title}
-                  className="h-full w-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              ) : (
-                <video
-                  key={videoService.id}
-                  src={videoService.videoUrl}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-full w-full bg-black object-contain"
-                  onPlay={(event) => {
-                    window.dispatchEvent(
-                      new CustomEvent('crivorra:video-play', {
-                        detail: event.currentTarget,
-                      }),
-                    );
-                  }}
-                />
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      <ServiceVideoModal
+        service={videoService}
+        onClose={() => setVideoService(null)}
+      />
     </section>
   );
 };

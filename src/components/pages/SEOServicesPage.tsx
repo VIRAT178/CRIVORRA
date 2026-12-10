@@ -370,7 +370,7 @@ export const SEOServicesPage: React.FC<SEOServicesPageProps> = ({
                 Home
               </Link>
               <span>/</span>
-              <Link to="/#services" className="hover:text-[#0066FF] transition-colors">
+              <Link to="/services/" className="hover:text-[#0066FF] transition-colors">
                 Services
               </Link>
               <span>/</span>

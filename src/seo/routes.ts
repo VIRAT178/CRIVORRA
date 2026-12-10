@@ -16,6 +16,21 @@ export const ABOUT_SEO: SeoHeadProps = {
   ogType: 'website',
 };
 
+export const SERVICES_SEO: SeoHeadProps = {
+  title: 'Services | Digital Growth Tree & Capabilities – CRIVORRA',
+  description:
+    'Explore CRIVORRA services in an interactive growth tree: SEO, AEO/GEO, Social Media Management, Google My Business, Brand Management, Google Analytics, Google Ads, and Meta Ads.',
+  canonicalUrl: 'https://crivorra.com/services/',
+  ogType: 'website',
+  ogTitle: 'Services | Digital Growth Tree & Capabilities – CRIVORRA',
+  ogDescription:
+    'Explore CRIVORRA services in an interactive growth tree: SEO, AEO/GEO, Social Media Management, Google My Business, Brand Management, Google Analytics, Google Ads, and Meta Ads.',
+  ogUrl: 'https://crivorra.com/services/',
+  twitterTitle: 'Services | Digital Growth Tree & Capabilities – CRIVORRA',
+  twitterDescription:
+    'Explore CRIVORRA services in an interactive growth tree: SEO, AEO/GEO, Social Media Management, Google My Business, Brand Management, Google Analytics, Google Ads, and Meta Ads.',
+};
+
 export const SEO_SERVICES_SEO: SeoHeadProps = {
   title: 'SEO Services | Technical, Local & Growth SEO Agency – CRIVORRA',
   description:
