@@ -21,7 +21,7 @@ import metaAdRunVideo from '../../../META AD RUN.mp4';
 import googleAdsRunVideo from '../../../GOOGLE ADS RUN.mp4';
 
 const CRIVORRA_INTRO_YOUTUBE_EMBED =
-  'https://www.youtube.com/embed/3PtnLRpKocc?autoplay=1&mute=0&playsinline=1&rel=0';
+  'https://www.youtube.com/embed/Ku-NUqDD53M?autoplay=1&mute=0&playsinline=1&rel=0';
 
 interface DigitalGrowthEcosystemProps {
   onOpenProjectPlanner?: () => void;

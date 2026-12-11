@@ -2,7 +2,7 @@ import React from 'react';
 import { Loader2, Play } from 'lucide-react';
 import introThumbnail from '../../../thumbnail.webp';
 
-const YOUTUBE_VIDEO_ID = '3PtnLRpKocc';
+const YOUTUBE_VIDEO_ID = 'Ku-NUqDD53M';
 const YOUTUBE_EMBED_BASE_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}`;
 
 interface YTPlayer {
