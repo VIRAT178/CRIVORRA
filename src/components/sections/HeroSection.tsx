@@ -113,11 +113,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
           <p className="text-lg sm:text-2xl md:text-3xl font-bold text-slate-700 max-w-4xl mx-auto leading-snug">
             <span>
               We Sale &amp; Fulfill{' '}
-              <mark className="relative inline-block px-2.5 py-0.5 mx-0.5 rounded-xl bg-gradient-to-r from-[#0066FF]/12 via-[#7928CA]/14 to-[#FF0080]/12 border border-[#0066FF]/25 shadow-xs">
+              <span className="relative inline-block px-3 py-0.5 mx-0.5 rounded-xl bg-gradient-to-r from-[#0066FF]/12 via-[#7928CA]/15 to-[#FF0080]/12 border border-[#7928CA]/25 shadow-[0_4px_16px_-4px_rgba(0,102,255,0.2)]">
                 <span className="crivorra-gradient-vibrant font-black tracking-tight">
                   Promises
                 </span>
-              </mark>
+              </span>
               ,
             </span>
             <span className="block mt-1.5">to Optimise your Business!</span>
