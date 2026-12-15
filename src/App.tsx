@@ -12,6 +12,9 @@ import { Footer } from './components/layout/Footer';
 import { ProjectPlannerModal } from './components/modals/ProjectPlannerModal';
 import { CrivorraLoader } from './components/CrivorraLoader';
 import { AboutCrivorraPage } from './components/pages/AboutCrivorraPage';
+import { ServicesPage } from './components/pages/ServicesPage';
+import { QuestionsPage } from './components/pages/QuestionsPage';
+import { ContactPage } from './components/pages/ContactPage';
 import { SEOServicesPage } from './components/pages/SEOServicesPage';
 import { SeoHead } from './components/common/SeoHead';
 import { HOME_SEO } from './seo/routes';
@@ -144,6 +147,30 @@ export default function App() {
             path="/about/"
             element={
               <AboutCrivorraPage
+                onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/services/"
+            element={
+              <ServicesPage
+                onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/questions/"
+            element={
+              <QuestionsPage
+                onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/contact/"
+            element={
+              <ContactPage
                 onOpenProjectPlanner={() => setIsProjectPlannerOpen(true)}
               />
             }

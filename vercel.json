@@ -13,6 +13,30 @@
       "destination": "/about/index.html"
     },
     {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/services/",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/questions",
+      "destination": "/questions/index.html"
+    },
+    {
+      "source": "/questions/",
+      "destination": "/questions/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact/index.html"
+    },
+    {
       "source": "/services/seo",
       "destination": "/services/seo/index.html"
     },
@@ -21,7 +45,7 @@
       "destination": "/services/seo/index.html"
     },
     {
-      "source": "/((?!api(?:/|$)|about/?$|services/seo/?$|.*\\.(?:xml|txt|webmanifest|png|jpg|jpeg|svg|webp|mp4|ico|js|css|json|map|html)$).*)",
+      "source": "/((?!api(?:/|$)|about/?$|services/?$|questions/?$|contact/?$|services/seo/?$|.*\\.(?:xml|txt|webmanifest|png|jpg|jpeg|svg|webp|mp4|ico|js|css|json|map|html)$).*)",
       "destination": "/index.html"
     }
   ],
