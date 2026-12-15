@@ -66,7 +66,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
   return (
     <section
       id="hero"
-      className="relative h-full min-h-[90vh] lg:min-h-screen pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-12 overflow-hidden bg-[#FCFCFD] bg-grid-subtle flex flex-col justify-center"
+      className="relative py-10 sm:py-14 lg:min-h-screen lg:pt-28 lg:pb-12 overflow-hidden bg-[#FCFCFD] bg-grid-subtle flex flex-col justify-center"
     >
       {/* Abstract subtle background brand shapes */}
       <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-gradient-to-br from-[#0066FF]/10 via-[#00D2FF]/5 to-transparent blur-3xl pointer-events-none" />
@@ -96,13 +96,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
               <img
                 src="/Crivorra%20Digitals%20Highlight%20Animation%20Grid.gif"
                 alt="CRIVORRA DIGITALS – Digital Growth Agency, AI Solutions & Enterprise Technology"
-                className="h-44 sm:h-52 md:h-60 lg:h-64 xl:h-72 w-auto max-w-[82vw] sm:max-w-[340px] object-contain mix-blend-multiply select-none transition-transform duration-300 hover:scale-[1.02]"
+                className="h-36 sm:h-48 md:h-56 lg:h-64 xl:h-72 w-auto max-w-[75vw] sm:max-w-[340px] object-contain mix-blend-multiply select-none transition-transform duration-300 hover:scale-[1.02]"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
               />
             </div>
-            <div className="mt-2 sm:mt-3 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-display uppercase tracking-tight min-h-[1.3em]">
+            <div className="mt-2 sm:mt-3 text-lg sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-display uppercase tracking-tight min-h-[1.3em]">
               <span className="crivorra-gradient-vibrant inline-block pb-1">
                 {displayText}
               </span>
@@ -111,7 +111,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
           </div>
 
           {/* Secondary Subtitle */}
-          <p className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 max-w-4xl mx-auto leading-snug">
+          <p className="text-lg sm:text-2xl md:text-3xl font-bold text-slate-700 max-w-4xl mx-auto leading-snug">
             {HERO_SUBTITLE}
           </p>
 
@@ -131,7 +131,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
                 boxShadow: { repeat: Infinity, duration: 3, ease: 'easeInOut' },
               }}
               onClick={onOpenProjectPlanner}
-              className="relative group overflow-hidden inline-flex items-center justify-center gap-3 px-8 py-4 sm:px-10 sm:py-4.5 rounded-full bg-gradient-to-r from-[#0066FF] via-[#7928CA] to-[#FF0080] text-white font-display font-extrabold text-base sm:text-lg tracking-wide shadow-xl cursor-pointer select-none"
+              className="relative group overflow-hidden inline-flex items-center justify-center gap-2.5 sm:gap-3 px-6 py-3.5 sm:px-10 sm:py-4.5 rounded-full bg-gradient-to-r from-[#0066FF] via-[#7928CA] to-[#FF0080] text-white font-display font-extrabold text-sm sm:text-lg tracking-wide shadow-xl cursor-pointer select-none"
             >
               {/* Dynamic light shimmer sweep */}
               <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
