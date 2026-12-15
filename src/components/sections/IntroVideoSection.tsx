@@ -1,8 +1,8 @@
 import React from 'react';
 import { Loader2, Play } from 'lucide-react';
-const INTRO_THUMBNAIL_MOBILE_URL = '/Herothumbnail%20for%20mobile.png';
+const INTRO_THUMBNAIL_MOBILE_URL = '/Herothumbnail%20for%20mobile.png?v=2';
 const INTRO_THUMBNAIL_DESKTOP_URL =
-  '/hero%20thumbnail%20image%20for%20desktop.png';
+  '/hero%20thumbnail%20image%20for%20desktop.png?v=2';
 
 const YOUTUBE_VIDEO_ID = 'Ku-NUqDD53M';
 const YOUTUBE_EMBED_BASE_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}`;

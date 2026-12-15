@@ -92,24 +92,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
         />
       </svg>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center space-y-10 mt-6 sm:mt-10 lg:mt-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center space-y-8 mt-2 sm:mt-6 lg:mt-8">
         {/* CENTER BRAND HEADING WITH DYNAMICALLY TYPED LINE */}
-        <div className="max-w-4xl mx-auto space-y-7">
-          {/* Brand Name Crivorra (Exact official wordmark font style) + Dynamically Typed Line */}
+        <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
+          {/* Official Animated Crivorra Digitals GIF Logo + Dynamically Typed Line */}
           <div className="flex flex-col items-center justify-center">
             <h1 className="sr-only">CRIVORRA – Digital Growth Agency, AI Solutions &amp; Enterprise Technology</h1>
             <div className="flex justify-center items-center w-full px-2">
               <img
-                src="/crivorra-wordmark@2x.png"
-                srcSet="/crivorra-wordmark.png 1x, /crivorra-wordmark@2x.png 2x"
-                alt="CRIVORRA – Digital Growth Agency, AI Solutions & Enterprise Technology"
-                className="h-12 sm:h-16 md:h-20 lg:h-24 xl:h-28 w-auto max-w-[92vw] sm:max-w-[85vw] object-contain select-none transition-transform duration-300 hover:scale-[1.01]"
+                src="/Crivorra%20Digitals%20Highlight%20Animation%20Grid.gif"
+                alt="CRIVORRA DIGITALS – Digital Growth Agency, AI Solutions & Enterprise Technology"
+                className="h-44 sm:h-52 md:h-60 lg:h-64 xl:h-72 w-auto max-w-[82vw] sm:max-w-[340px] object-contain mix-blend-multiply select-none transition-transform duration-300 hover:scale-[1.02]"
                 loading="eager"
-                decoding="sync"
+                decoding="async"
                 fetchPriority="high"
               />
             </div>
-            <div className="mt-4 sm:mt-5 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-display uppercase tracking-tight min-h-[1.3em]">
+            <div className="mt-3 sm:mt-4 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-display uppercase tracking-tight min-h-[1.3em]">
               <span className="crivorra-gradient-vibrant inline-block pb-1">
                 {displayText}
               </span>
@@ -120,12 +119,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
           {/* Secondary Subtitle */}
           <p
             aria-label={HERO_SUBTITLE}
-            className="text-base sm:text-xl font-medium text-slate-600 max-w-2xl mx-auto leading-relaxed min-h-[3.25rem] sm:min-h-[2.25rem]"
+            className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 max-w-3xl mx-auto leading-snug min-h-[5.5rem] sm:min-h-[4.5rem] md:min-h-[5.25rem]"
           >
             <span>{subtitleText}</span>
             <span
               aria-hidden="true"
-              className="inline-block w-[2px] h-[1em] bg-[#0066FF] ml-1 align-middle animate-pulse"
+              className="inline-block w-[2.5px] sm:w-[3px] h-[0.95em] bg-[#0066FF] ml-1.5 align-middle animate-pulse"
             />
           </p>
 
