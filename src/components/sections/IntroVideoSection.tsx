@@ -267,65 +267,63 @@ export const IntroVideoSection: React.FC = () => {
     <section
       id="home"
       aria-labelledby="crivorra-video-heading"
-      className="relative w-full overflow-hidden bg-[#FCFCFD] pt-28 sm:pt-32 pb-6 sm:pb-10 px-4 sm:px-6 lg:px-8 text-[#0A0F1D]"
+      className="relative w-full overflow-hidden bg-[#FCFCFD] pt-[102px] sm:pt-[114px] md:pt-[122px] lg:pt-[130px] xl:pt-[138px] text-[#0A0F1D]"
     >
       <h1 id="crivorra-video-heading" className="sr-only">
         Crivorra Digitals introduction
       </h1>
-      <div className="mx-auto w-full max-w-4xl lg:max-w-[900px]">
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-black shadow-2xl shadow-slate-900/15 sm:rounded-3xl">
-          <div
-            className={`absolute inset-0 h-full w-full ${
-              isIframeVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
-            }`}
-          >
-            <div ref={playerHostRef} className="h-full w-full" />
-          </div>
-
-          {useFallbackIframe && (
-            <iframe
-              className="absolute inset-0 block h-full w-full border-0"
-              src={`${YOUTUBE_EMBED_BASE_URL}?autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1`}
-              title="Crivorra Digitals introduction video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          )}
-
-          {!isIframeVisible && (
-            <>
-              <img
-                src={INTRO_THUMBNAIL_URL}
-                alt="Crivorra Digitals introduction video thumbnail"
-                className="block h-full w-full bg-white object-cover"
-                loading="eager"
-                decoding="async"
-              />
-              <button
-                type="button"
-                onClick={handlePlayWithSound}
-                disabled={hasActivated && isStarting}
-                className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#0066FF] text-white shadow-[0_0_40px_rgba(0,102,255,0.55)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait sm:h-18 sm:w-18"
-                aria-label="Play introduction video with sound"
-              >
-                {isStarting ? (
-                  <Loader2 className="h-7 w-7 animate-spin sm:h-8 sm:w-8" />
-                ) : (
-                  <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" />
-                )}
-              </button>
-            </>
-          )}
-
-          {playbackError && (
-            <p
-              className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-black/80 px-4 py-2 text-center text-sm text-white"
-              role="alert"
-            >
-              Could not load the YouTube player. Please try again.
-            </p>
-          )}
+      <div className="relative h-[210px] w-full overflow-hidden bg-black sm:h-[280px] md:h-[340px] lg:h-[400px] xl:h-[440px]">
+        <div
+          className={`absolute inset-0 h-full w-full ${
+            isIframeVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
+        >
+          <div ref={playerHostRef} className="h-full w-full" />
         </div>
+
+        {useFallbackIframe && (
+          <iframe
+            className="absolute inset-0 block h-full w-full border-0"
+            src={`${YOUTUBE_EMBED_BASE_URL}?autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1`}
+            title="Crivorra Digitals introduction video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        )}
+
+        {!isIframeVisible && (
+          <>
+            <img
+              src={INTRO_THUMBNAIL_URL}
+              alt="Crivorra Digitals introduction video thumbnail"
+              className="block h-full w-full bg-black object-contain"
+              loading="eager"
+              decoding="async"
+            />
+            <button
+              type="button"
+              onClick={handlePlayWithSound}
+              disabled={hasActivated && isStarting}
+              className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#0066FF] text-white shadow-[0_0_40px_rgba(0,102,255,0.55)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait sm:h-18 sm:w-18"
+              aria-label="Play introduction video with sound"
+            >
+              {isStarting ? (
+                <Loader2 className="h-7 w-7 animate-spin sm:h-8 sm:w-8" />
+              ) : (
+                <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" />
+              )}
+            </button>
+          </>
+        )}
+
+        {playbackError && (
+          <p
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-black/80 px-4 py-2 text-center text-sm text-white"
+            role="alert"
+          >
+            Could not load the YouTube player. Please try again.
+          </p>
+        )}
       </div>
     </section>
   );
