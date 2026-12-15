@@ -66,7 +66,7 @@ export const AboutCrivorraPage: React.FC<AboutCrivorraPageProps> = ({
           </h1>
 
           <p className="text-lg sm:text-xl font-medium text-slate-600 leading-relaxed">
-            &ldquo;We don't Sell our Services — We Optimize Your Business!&rdquo;
+            &ldquo;We Sale &amp; Fulfill Promises, to Optimise your Business!&rdquo;
           </p>
 
           <p className="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">

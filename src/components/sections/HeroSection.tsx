@@ -6,35 +6,68 @@ interface HeroSectionProps {
   onOpenProjectPlanner: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }) => {
-  // Dynamically typed line logic for single line loop
-  const PHRASE = 'YOUR DIGITAL GROWTH PARTNER';
+const HERO_HEADLINE = 'YOUR DIGITAL GROWTH PARTNER';
+const HERO_SUBTITLE = 'We Sale & Fulfill Promises, to Optimise your Business!';
+
+function useTypewriter(
+  phrase: string,
+  {
+    typeMs = 75,
+    deleteMs = 38,
+    holdMs = 2500,
+    restartMs = 450,
+  }: {
+    typeMs?: number;
+    deleteMs?: number;
+    holdMs?: number;
+    restartMs?: number;
+  } = {},
+): string {
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const typingSpeed = isDeleting ? 38 : 75;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayText(phrase);
+      return;
+    }
 
-    const timer = setTimeout(() => {
+    let pauseTimer: number | undefined;
+    const typingSpeed = isDeleting ? deleteMs : typeMs;
+
+    const timer = window.setTimeout(() => {
       if (!isDeleting) {
-        if (displayText.length < PHRASE.length) {
-          setDisplayText(PHRASE.substring(0, displayText.length + 1));
+        if (displayText.length < phrase.length) {
+          setDisplayText(phrase.substring(0, displayText.length + 1));
         } else {
-          // Hold full phrase before backspacing
-          setTimeout(() => setIsDeleting(true), 2500);
+          pauseTimer = window.setTimeout(() => setIsDeleting(true), holdMs);
         }
+      } else if (displayText.length > 0) {
+        setDisplayText(phrase.substring(0, displayText.length - 1));
       } else {
-        if (displayText.length > 0) {
-          setDisplayText(PHRASE.substring(0, displayText.length - 1));
-        } else {
-          // Pause before typing again
-          setTimeout(() => setIsDeleting(false), 450);
-        }
+        pauseTimer = window.setTimeout(() => setIsDeleting(false), restartMs);
       }
     }, typingSpeed);
 
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting]);
+    return () => {
+      window.clearTimeout(timer);
+      if (pauseTimer !== undefined) {
+        window.clearTimeout(pauseTimer);
+      }
+    };
+  }, [displayText, isDeleting, phrase, typeMs, deleteMs, holdMs, restartMs]);
+
+  return displayText;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }) => {
+  const displayText = useTypewriter(HERO_HEADLINE);
+  const subtitleText = useTypewriter(HERO_SUBTITLE, {
+    typeMs: 55,
+    deleteMs: 28,
+    holdMs: 3000,
+    restartMs: 450,
+  });
 
   return (
     <section
@@ -85,10 +118,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
           </div>
 
           {/* Secondary Subtitle */}
-          <p className="text-base sm:text-xl font-medium text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            We don't Sell our Services
-            <br />
-            We Optimize Your Business!
+          <p
+            aria-label={HERO_SUBTITLE}
+            className="text-base sm:text-xl font-medium text-slate-600 max-w-2xl mx-auto leading-relaxed min-h-[3.25rem] sm:min-h-[2.25rem]"
+          >
+            <span>{subtitleText}</span>
+            <span
+              aria-hidden="true"
+              className="inline-block w-[2px] h-[1em] bg-[#0066FF] ml-1 align-middle animate-pulse"
+            />
           </p>
 
           {/* Centered Animated CTA Button */}
