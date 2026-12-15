@@ -257,17 +257,22 @@ export const OurApproachCanvas3D: React.FC<OurApproachCanvas3DProps> = ({
     // Load authentic image
     const brandImg = new Image();
     brandImg.crossOrigin = 'anonymous';
-    brandImg.src = '/Crivorra Digitals.png';
+    brandImg.src = '/Crivorra%20Digitals%20Highlight%20Animation%20Grid.gif';
     brandImg.onload = () => {
       if (!lctx) return;
       drawBaseMedallion();
-      const maxDim = 720;
+      const maxDim = 660;
       const scale = maxDim / Math.max(brandImg.width, brandImg.height);
       const dw = brandImg.width * scale;
       const dh = brandImg.height * scale;
       const dx = (1024 - dw) / 2;
       const dy = (1024 - dh) / 2;
+      lctx.save();
+      lctx.beginPath();
+      lctx.arc(512, 512, 470, 0, Math.PI * 2);
+      lctx.clip();
       lctx.drawImage(brandImg, dx, dy, dw, dh);
+      lctx.restore();
       logoTexture.needsUpdate = true;
     };
 

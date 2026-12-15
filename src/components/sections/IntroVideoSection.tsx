@@ -1,6 +1,8 @@
 import React from 'react';
 import { Loader2, Play } from 'lucide-react';
-const INTRO_THUMBNAIL_URL = '/Crivorra Digital Marketing Banner.png';
+const INTRO_THUMBNAIL_MOBILE_URL = '/Herothumbnail%20for%20mobile.png';
+const INTRO_THUMBNAIL_DESKTOP_URL =
+  '/hero%20thumbnail%20image%20for%20desktop.png';
 
 const YOUTUBE_VIDEO_ID = 'Ku-NUqDD53M';
 const YOUTUBE_EMBED_BASE_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}`;
@@ -267,12 +269,12 @@ export const IntroVideoSection: React.FC = () => {
     <section
       id="home"
       aria-labelledby="crivorra-video-heading"
-      className="relative flex h-dvh min-h-[540px] w-full flex-col overflow-hidden bg-[#FCFCFD] pt-[102px] sm:pt-[114px] md:pt-[122px] lg:pt-[130px] xl:pt-[138px] text-[#0A0F1D]"
+      className="relative w-full overflow-hidden bg-[#FCFCFD] pt-[102px] sm:pt-[114px] md:pt-[122px] lg:flex lg:h-dvh lg:min-h-[540px] lg:flex-col lg:pt-[130px] xl:pt-[138px] text-[#0A0F1D]"
     >
       <h1 id="crivorra-video-heading" className="sr-only">
         Crivorra Digitals introduction
       </h1>
-      <div className="relative min-h-0 w-full flex-1 overflow-hidden bg-black">
+      <div className="relative aspect-video w-full overflow-hidden bg-black lg:aspect-auto lg:min-h-0 lg:flex-1">
         <div
           className={`absolute inset-0 h-full w-full ${
             isIframeVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
@@ -293,13 +295,19 @@ export const IntroVideoSection: React.FC = () => {
 
         {!isIframeVisible && (
           <>
-            <img
-              src={INTRO_THUMBNAIL_URL}
-              alt="Crivorra Digitals introduction video thumbnail"
-              className="absolute inset-0 block h-full w-full bg-black object-contain"
-              loading="eager"
-              decoding="async"
-            />
+            <picture className="absolute inset-0 block h-full w-full bg-black">
+              <source
+                media="(min-width: 1024px)"
+                srcSet={INTRO_THUMBNAIL_DESKTOP_URL}
+              />
+              <img
+                src={INTRO_THUMBNAIL_MOBILE_URL}
+                alt="Crivorra Digitals introduction video thumbnail"
+                className="block h-full w-full object-cover lg:object-contain"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
             <button
               type="button"
               onClick={handlePlayWithSound}

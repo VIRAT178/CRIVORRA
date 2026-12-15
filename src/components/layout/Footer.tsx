@@ -39,9 +39,9 @@ export const Footer: React.FC<{
         {/* 1. Center Brand Logo */}
         <div className="mb-5 flex items-center justify-center">
           <img
-            src="/Crivorra Digitals.png"
+            src="/Crivorra%20Digitals%20Highlight%20Animation%20Grid.gif"
             alt="CRIVORRA DIGITALS"
-            className="h-18 sm:h-22 md:h-26 w-auto object-contain transition-transform duration-300 hover:scale-105"
+            className="h-18 sm:h-22 md:h-26 w-auto object-contain transition-transform duration-300 hover:scale-105 mix-blend-multiply"
             loading="eager"
             decoding="async"
           />

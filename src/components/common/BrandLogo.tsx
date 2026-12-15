@@ -38,9 +38,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     <div className={`inline-flex flex-col select-none ${className ? className : 'items-start'}`}>
       <div className="flex items-center justify-center gap-2 w-full">
         <img
-          src="/Crivorra Digitals.png"
+          src="/Crivorra%20Digitals%20Highlight%20Animation%20Grid.gif"
           alt="CRIVORRA DIGITALS"
-          className={`${imgClassName ? imgClassName : `${sizeClasses} w-auto`} object-contain transition-transform duration-300 hover:scale-105 drop-shadow-xs`}
+          className={`${imgClassName ? imgClassName : `${sizeClasses} w-auto`} object-contain transition-transform duration-300 hover:scale-105 ${isDarkBg ? '' : 'mix-blend-multiply'}`}
           loading="eager"
           decoding="async"
         />
