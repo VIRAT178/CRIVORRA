@@ -11,6 +11,7 @@ import {
   HelpCircle,
   Mail,
   Megaphone,
+  Phone,
   Search,
   Share2,
   Sparkles,
@@ -519,6 +520,14 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
             >
               <Mail className="w-4 h-4 text-[#00D2FF]" />
               <span>contact@crivorra.com</span>
+            </a>
+
+            <a
+              href="tel:+919893509493"
+              className="w-full sm:w-auto px-7 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white text-sm font-bold transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <Phone className="w-4 h-4 text-[#00D2FF]" />
+              <span>+91 9893509493</span>
             </a>
           </div>
         </div>

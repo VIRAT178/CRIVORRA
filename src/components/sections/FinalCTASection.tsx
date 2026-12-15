@@ -52,6 +52,14 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onOpenProjectP
             <Mail className="w-4 h-4 text-cyan-400" />
             <span>crivorra@gmail.com</span>
           </a>
+
+          <a
+            href="tel:+919893509493"
+            className="px-8 py-5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white text-sm font-bold tracking-wide transition-colors backdrop-blur-sm flex items-center justify-center gap-2"
+          >
+            <Phone className="w-4 h-4 text-cyan-400" />
+            <span>+91 9893509493</span>
+          </a>
         </div>
 
         {/* Trust Guarantees */}

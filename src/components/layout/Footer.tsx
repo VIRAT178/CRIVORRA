@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Linkedin, Instagram, Facebook, Youtube } from 'lucide-react';
+import { Linkedin, Instagram, Facebook, Youtube, Phone, Mail } from 'lucide-react';
 
 export const Footer: React.FC<{
   onOpenProjectPlanner: () => void;
@@ -58,6 +58,24 @@ export const Footer: React.FC<{
           <p className="text-xs sm:text-sm text-slate-500 font-normal max-w-md mx-auto">
             Digital systems that turn ideas into measurable growth.
           </p>
+        </div>
+
+        {/* Direct Contact Details */}
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-8">
+          <a
+            href="tel:+919893509493"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-50 border border-slate-200/90 text-xs sm:text-sm font-bold text-slate-700 hover:text-[#0066FF] hover:border-[#0066FF]/40 hover:bg-blue-50/40 transition-all"
+          >
+            <Phone className="w-3.5 h-3.5 text-[#0066FF]" />
+            <span>+91 9893509493</span>
+          </a>
+          <a
+            href="mailto:contact@crivorra.com"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-50 border border-slate-200/90 text-xs sm:text-sm font-bold text-slate-700 hover:text-[#0066FF] hover:border-[#0066FF]/40 hover:bg-blue-50/40 transition-all"
+          >
+            <Mail className="w-3.5 h-3.5 text-[#0066FF]" />
+            <span>contact@crivorra.com</span>
+          </a>
         </div>
 
         {/* 3. Social Icons - Prominently sized with smooth hover elevation */}

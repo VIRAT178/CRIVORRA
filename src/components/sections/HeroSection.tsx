@@ -7,7 +7,6 @@ interface HeroSectionProps {
 }
 
 const HERO_HEADLINE = 'YOUR DIGITAL GROWTH PARTNER';
-const HERO_SUBTITLE = 'We Sale & Fulfill Promises, to Optimise your Business!';
 
 function useTypewriter(
   phrase: string,
@@ -94,9 +93,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
             <h1 className="sr-only">CRIVORRA – Digital Growth Agency, AI Solutions &amp; Enterprise Technology</h1>
             <div className="flex justify-center items-center w-full px-2">
               <img
-                src="/Crivorra%20Digitals%20Highlight%20Animation%20Grid.gif"
+                src="/crivorra-digitals-hero-transparent.png"
                 alt="CRIVORRA DIGITALS – Digital Growth Agency, AI Solutions & Enterprise Technology"
-                className="h-36 sm:h-48 md:h-56 lg:h-64 xl:h-72 w-auto max-w-[75vw] sm:max-w-[340px] object-contain mix-blend-multiply select-none transition-transform duration-300 hover:scale-[1.02]"
+                className="h-36 sm:h-48 md:h-56 lg:h-64 xl:h-72 w-auto max-w-[75vw] sm:max-w-[340px] object-contain select-none transition-transform duration-300 hover:scale-[1.02]"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
@@ -112,7 +111,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
 
           {/* Secondary Subtitle */}
           <p className="text-lg sm:text-2xl md:text-3xl font-bold text-slate-700 max-w-4xl mx-auto leading-snug">
-            {HERO_SUBTITLE}
+            <span>
+              We Sale &amp; Fulfill{' '}
+              <mark className="relative inline-block px-2.5 py-0.5 mx-0.5 rounded-xl bg-gradient-to-r from-[#0066FF]/12 via-[#7928CA]/14 to-[#FF0080]/12 border border-[#0066FF]/25 shadow-xs">
+                <span className="crivorra-gradient-vibrant font-black tracking-tight">
+                  Promises
+                </span>
+              </mark>
+              ,
+            </span>
+            <span className="block mt-1.5">to Optimise your Business!</span>
           </p>
 
           {/* Centered Animated CTA Button */}

@@ -15,6 +15,7 @@ import {
   Loader2,
   Mail,
   MessageSquare,
+  Phone,
   Send,
   Sparkles,
   Youtube,
@@ -320,6 +321,24 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     </div>
                     <div className="font-display font-bold text-base text-slate-900 group-hover:text-[#0066FF] transition-colors">
                       contact@crivorra.com
+                    </div>
+                  </div>
+                </a>
+
+                {/* Phone Card */}
+                <a
+                  href="tel:+919893509493"
+                  className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#0066FF]/50 hover:bg-blue-50/40 transition-all group"
+                >
+                  <div className="w-11 h-11 rounded-2xl bg-[#0066FF]/10 text-[#0066FF] flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      Direct Contact Number
+                    </div>
+                    <div className="font-display font-bold text-base text-slate-900 group-hover:text-[#0066FF] transition-colors">
+                      +91 9893509493
                     </div>
                   </div>
                 </a>
@@ -785,6 +804,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             >
               <Mail className="w-4 h-4 text-[#00D2FF]" />
               <span>contact@crivorra.com</span>
+            </a>
+
+            <a
+              href="tel:+919893509493"
+              className="w-full sm:w-auto px-7 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white text-sm font-bold transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <Phone className="w-4 h-4 text-[#00D2FF]" />
+              <span>+91 9893509493</span>
             </a>
           </div>
         </div>
