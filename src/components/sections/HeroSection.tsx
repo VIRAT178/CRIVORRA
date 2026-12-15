@@ -62,17 +62,11 @@ function useTypewriter(
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }) => {
   const displayText = useTypewriter(HERO_HEADLINE);
-  const subtitleText = useTypewriter(HERO_SUBTITLE, {
-    typeMs: 55,
-    deleteMs: 28,
-    holdMs: 3000,
-    restartMs: 450,
-  });
 
   return (
     <section
       id="hero"
-      className="relative h-full min-h-[90vh] lg:min-h-screen pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 overflow-hidden bg-[#FCFCFD] bg-grid-subtle flex flex-col justify-center"
+      className="relative h-full min-h-[90vh] lg:min-h-screen pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-12 overflow-hidden bg-[#FCFCFD] bg-grid-subtle flex flex-col justify-center"
     >
       {/* Abstract subtle background brand shapes */}
       <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-gradient-to-br from-[#0066FF]/10 via-[#00D2FF]/5 to-transparent blur-3xl pointer-events-none" />
@@ -92,9 +86,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
         />
       </svg>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center space-y-8 mt-2 sm:mt-6 lg:mt-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center mt-0 sm:mt-2 lg:mt-4">
         {/* CENTER BRAND HEADING WITH DYNAMICALLY TYPED LINE */}
-        <div className="max-w-4xl mx-auto space-y-5 sm:space-y-6">
+        <div className="max-w-4xl mx-auto space-y-3 sm:space-y-4">
           {/* Official Animated Crivorra Digitals GIF Logo + Dynamically Typed Line */}
           <div className="flex flex-col items-center justify-center">
             <h1 className="sr-only">CRIVORRA – Digital Growth Agency, AI Solutions &amp; Enterprise Technology</h1>
@@ -108,7 +102,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
                 fetchPriority="high"
               />
             </div>
-            <div className="mt-3 sm:mt-4 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-display uppercase tracking-tight min-h-[1.3em]">
+            <div className="mt-2 sm:mt-3 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold font-display uppercase tracking-tight min-h-[1.3em]">
               <span className="crivorra-gradient-vibrant inline-block pb-1">
                 {displayText}
               </span>
@@ -117,19 +111,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenProjectPlanner }
           </div>
 
           {/* Secondary Subtitle */}
-          <p
-            aria-label={HERO_SUBTITLE}
-            className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 max-w-3xl mx-auto leading-snug min-h-[5.5rem] sm:min-h-[4.5rem] md:min-h-[5.25rem]"
-          >
-            <span>{subtitleText}</span>
-            <span
-              aria-hidden="true"
-              className="inline-block w-[2.5px] sm:w-[3px] h-[0.95em] bg-[#0066FF] ml-1.5 align-middle animate-pulse"
-            />
+          <p className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 max-w-4xl mx-auto leading-snug">
+            {HERO_SUBTITLE}
           </p>
 
           {/* Centered Animated CTA Button */}
-          <div className="pt-2 flex justify-center items-center">
+          <div className="pt-1 flex justify-center items-center">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
